@@ -56,7 +56,14 @@ html.light .b4{--s1:#b9b6ee;--s2:#d5d1f8;--gr:#a19eda;--glow:255,255,255;--orb:#
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--night);-webkit-text-size-adjust:100%}
-body{font:400 1rem/1.6 Alexandria,"SF Arabic","Geeza Pro",system-ui,sans-serif;color:var(--ink);background:var(--night);min-height:100vh;min-height:100svh;overflow-x:hidden}
+/* Installed on an iPhone, iOS makes the page one status bar shorter than the screen. This stretches it back to the bottom edge. */
+:root{--page:100vh}
+@supports (height:100svh){:root{--page:100svh}}
+@supports (-webkit-touch-callout:none){@media (display-mode:standalone){
+  :root{--page:calc(100svh + env(safe-area-inset-top,0px))}
+  html{min-height:calc(100% + env(safe-area-inset-top,0px))}
+}}
+body{font:400 1rem/1.6 Alexandria,"SF Arabic","Geeza Pro",system-ui,sans-serif;color:var(--ink);background:var(--night);min-height:var(--page);overflow-x:hidden}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 a{color:inherit}
@@ -94,7 +101,7 @@ html.light .splash-note{color:var(--ink2)}
 
 /* ══ Setup: the sky moves on with each step ══ */
 body[class^=b]{background:var(--s1)}
-#wizard{display:none;position:relative;flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;padding:calc(env(safe-area-inset-top,0px) + 62px) 16px calc(env(safe-area-inset-bottom,0px) + 40px);
+#wizard{display:none;position:relative;flex-direction:column;align-items:center;min-height:var(--page);padding:calc(env(safe-area-inset-top,0px) + 62px) 16px calc(env(safe-area-inset-bottom,0px) + 40px);
   background:linear-gradient(var(--s1),var(--s2));transition:none}
 #wizard::after{content:"";position:absolute;inset:auto 0 0;height:min(34svh,260px);background:linear-gradient(transparent,var(--low));pointer-events:none}
 #wizard>*{position:relative;z-index:1;width:100%;max-width:520px}
@@ -211,7 +218,7 @@ input:checked+.toggle-slider::before{transform:translateX(22px)}
 
 /* ══ Counter ══ */
 #tracker{display:none;--bar:calc(60px + env(safe-area-inset-bottom,0px))}
-#sky{display:flex;flex-direction:column;min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar))}
+#sky{display:flex;flex-direction:column;min-height:calc(var(--page) - var(--bar))}
 .tracker-header{position:relative;background:linear-gradient(var(--head1),var(--head2));padding:calc(env(safe-area-inset-top,0px) + 9px) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px))}
 .tracker-header>*{position:relative}
 .tracker-header>.stars{position:absolute}
